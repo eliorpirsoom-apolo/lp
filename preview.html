@@ -43,7 +43,8 @@ button{font-family:inherit;cursor:pointer}
 .lp-intro{max-width:640px;font-size:19px;line-height:1.6;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);margin:0 auto}
 .lp-features{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:100%;max-width:780px;margin-top:auto;padding-top:24px}
 .lp-feature{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;background:rgba(14,37,34,.55);padding:14px 8px;border-radius:var(--radius);backdrop-filter:blur(4px);border:1px solid rgba(195,157,106,.25)}
-.lp-feature-icon{width:46px;height:46px;border-radius:50%;background:var(--c-accent);color:var(--c-primary);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex-shrink:0}
+.lp-feature-icon{width:56px;height:56px;border-radius:50%;background:var(--c-accent);color:var(--c-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lp-feature-icon svg{width:30px;height:30px;stroke:var(--c-primary);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lp-feature-text{font-size:13.5px;line-height:1.35;font-weight:500}
 
 .lp-logo{width:180px;margin:0 auto 24px}
@@ -95,11 +96,36 @@ button{font-family:inherit;cursor:pointer}
                 <br>מוזמנים לגלות את כל היתרונות:
             </p>
             <div class="lp-features">
-                <div class="lp-feature"><div class="lp-feature-icon">1</div><div class="lp-feature-text">מגדל בעיצוב אדריכלי מוקפד</div></div>
-                <div class="lp-feature"><div class="lp-feature-icon">2</div><div class="lp-feature-text">מפרט עשיר וסלון infinity בכל דירה</div></div>
-                <div class="lp-feature"><div class="lp-feature-icon">3</div><div class="lp-feature-text">חלונות פנורמיים ומרפסות עם נוף לשדות</div></div>
-                <div class="lp-feature"><div class="lp-feature-icon">4</div><div class="lp-feature-text">סמוך לפארק ארבע העונות והספורטק</div></div>
-                <div class="lp-feature"><div class="lp-feature-icon">5</div><div class="lp-feature-text">במרחק נגיעה ממרכזי קניות, תעסוקה ופנאי</div></div>
+                <div class="lp-feature">
+                    <div class="lp-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21V12h6v9"/><path d="M3 21h18"/><path d="M12 7v2"/></svg>
+                    </div>
+                    <div class="lp-feature-text">מגדל בעיצוב אדריכלי מוקפד</div>
+                </div>
+                <div class="lp-feature">
+                    <div class="lp-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 17v-3a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3"/><path d="M5 21v-4"/><path d="M19 21v-4"/><path d="M3 17h18"/><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+                    </div>
+                    <div class="lp-feature-text">מפרט עשיר וסלון infinity בכל דירה</div>
+                </div>
+                <div class="lp-feature">
+                    <div class="lp-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M4 12h16"/><path d="M7 17l2-2 2 2 3-3 3 3"/></svg>
+                    </div>
+                    <div class="lp-feature-text">חלונות פנורמיים ומרפסות עם נוף לשדות</div>
+                </div>
+                <div class="lp-feature">
+                    <div class="lp-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 3c-3 3-4 6-4 8a4 4 0 0 0 3 3.9V21h2v-6.1A4 4 0 0 0 16 11c0-2-1-5-4-8z"/><path d="M9 21h6"/></svg>
+                    </div>
+                    <div class="lp-feature-text">סמוך לפארק ארבע העונות והספורטק</div>
+                </div>
+                <div class="lp-feature">
+                    <div class="lp-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg>
+                    </div>
+                    <div class="lp-feature-text">במרחק נגיעה ממרכזי קניות, תעסוקה ופנאי</div>
+                </div>
             </div>
         </div>
     </section>

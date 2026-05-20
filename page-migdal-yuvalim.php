@@ -32,12 +32,28 @@ $images = array(
     'group_logo'  => $asset_base . '/2024/10/יולבים.png',
 );
 
+/* Each feature: SVG icon (inline) + label text. */
 $features = array(
-    'מגדל בעיצוב אדריכלי מוקפד',
-    'מפרט עשיר וסלון infinity בכל דירה',
-    'חלונות פנורמיים ומרפסות עם נוף לשדות',
-    'סמוך לפארק ארבע העונות והספורטק',
-    'במרחק נגיעה ממרכזי קניות, תעסוקה ופנאי',
+    array(
+        'icon' => '<svg viewBox="0 0 24 24"><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21V12h6v9"/><path d="M3 21h18"/><path d="M12 7v2"/></svg>',
+        'text' => 'מגדל בעיצוב אדריכלי מוקפד',
+    ),
+    array(
+        'icon' => '<svg viewBox="0 0 24 24"><path d="M3 17v-3a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3"/><path d="M5 21v-4"/><path d="M19 21v-4"/><path d="M3 17h18"/><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>',
+        'text' => 'מפרט עשיר וסלון infinity בכל דירה',
+    ),
+    array(
+        'icon' => '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M4 12h16"/><path d="M7 17l2-2 2 2 3-3 3 3"/></svg>',
+        'text' => 'חלונות פנורמיים ומרפסות עם נוף לשדות',
+    ),
+    array(
+        'icon' => '<svg viewBox="0 0 24 24"><path d="M12 3c-3 3-4 6-4 8a4 4 0 0 0 3 3.9V21h2v-6.1A4 4 0 0 0 16 11c0-2-1-5-4-8z"/><path d="M9 21h6"/></svg>',
+        'text' => 'סמוך לפארק ארבע העונות והספורטק',
+    ),
+    array(
+        'icon' => '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg>',
+        'text' => 'במרחק נגיעה ממרכזי קניות, תעסוקה ופנאי',
+    ),
 );
 ?>
 <!DOCTYPE html>
@@ -184,13 +200,20 @@ button{font-family:inherit;cursor:pointer}
     border:1px solid rgba(195,157,106,.25);
 }
 .lp-feature-icon{
-    width:46px;height:46px;
+    width:56px;height:56px;
     border-radius:50%;
     background:var(--c-accent);
     color:var(--c-primary);
     display:flex;align-items:center;justify-content:center;
-    font-size:22px;font-weight:700;
     flex-shrink:0;
+}
+.lp-feature-icon svg{
+    width:30px;height:30px;
+    stroke:var(--c-primary);
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
 .lp-feature-text{
     font-size:13.5px;
@@ -384,10 +407,10 @@ button{font-family:inherit;cursor:pointer}
             </p>
 
             <div class="lp-features">
-                <?php foreach ( $features as $idx => $text ) : ?>
+                <?php foreach ( $features as $feature ) : ?>
                     <div class="lp-feature">
-                        <div class="lp-feature-icon"><?php echo (int) ( $idx + 1 ); ?></div>
-                        <div class="lp-feature-text"><?php echo esc_html( $text ); ?></div>
+                        <div class="lp-feature-icon" aria-hidden="true"><?php echo $feature['icon']; // inline SVG, intentionally not escaped ?></div>
+                        <div class="lp-feature-text"><?php echo esc_html( $feature['text'] ); ?></div>
                     </div>
                 <?php endforeach; ?>
             </div>
