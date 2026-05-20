@@ -354,6 +354,67 @@ button{font-family:inherit;cursor:pointer}
     font-size:20px;
 }
 
+/* ---------- WHATSAPP FLOATING BUTTON ---------- */
+.lp-whatsapp{
+    position:fixed;
+    bottom:24px;
+    left:24px;
+    z-index:60;
+    width:62px;height:62px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 22px rgba(37,211,102,.45), 0 2px 6px rgba(0,0,0,.2);
+    transition:transform .2s ease, box-shadow .2s ease;
+    text-decoration:none;
+}
+.lp-whatsapp::before{
+    content:"";
+    position:absolute;inset:-4px;
+    border-radius:50%;
+    border:2px solid #25D366;
+    opacity:.5;
+    animation:wa-pulse 2s ease-out infinite;
+}
+.lp-whatsapp:hover{
+    transform:scale(1.08);
+    box-shadow:0 8px 26px rgba(37,211,102,.6), 0 3px 8px rgba(0,0,0,.25);
+}
+.lp-whatsapp svg{width:34px;height:34px;fill:#fff;position:relative;z-index:1}
+.lp-whatsapp-tooltip{
+    position:absolute;
+    right:74px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#fff;
+    color:var(--c-primary);
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+}
+.lp-whatsapp-tooltip::after{
+    content:"";
+    position:absolute;
+    right:-6px;top:50%;
+    transform:translateY(-50%);
+    border:6px solid transparent;
+    border-left:6px solid #fff;
+}
+.lp-whatsapp:hover .lp-whatsapp-tooltip{
+    opacity:1;
+    transform:translateY(-50%) translateX(-4px);
+}
+@keyframes wa-pulse{
+    0%   {transform:scale(1);   opacity:.6}
+    100% {transform:scale(1.5); opacity:0}
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1024px){
     .lp-features{grid-template-columns:repeat(5,1fr);gap:8px}
@@ -376,6 +437,11 @@ button{font-family:inherit;cursor:pointer}
     .lp-features{grid-template-columns:repeat(2,1fr)}
     .lp-feature-text{font-size:12.5px}
     .lp-logo{width:140px}
+}
+@media (max-width:880px){
+    .lp-whatsapp{bottom:80px;left:16px;width:54px;height:54px}
+    .lp-whatsapp svg{width:30px;height:30px}
+    .lp-whatsapp-tooltip{display:none}
 }
 </style>
 </head>
@@ -463,10 +529,25 @@ button{font-family:inherit;cursor:pointer}
     </aside>
 </main>
 
+<?php
+$agent_phone_tel = '972542166156';
+$wa_message      = rawurlencode( 'היי, אשמח לקבל פרטים על מגדל יובלים הוד השרון' );
+$wa_url          = 'https://wa.me/' . $agent_phone_tel . '?text=' . $wa_message;
+?>
 <nav class="lp-mobile-bar" aria-label="פעולות מהירות">
-    <a href="tel:054-925-0400" class="phone" aria-label="התקשרו">☎</a>
+    <a href="tel:+<?php echo esc_attr( $agent_phone_tel ); ?>" class="phone" aria-label="התקשרו">☎</a>
     <a href="#contact">צור קשר</a>
 </nav>
+
+<a class="lp-whatsapp"
+   href="<?php echo esc_url( $wa_url ); ?>"
+   target="_blank" rel="noopener"
+   aria-label="שלח הודעה בוואטסאפ">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M16.003 3C9.374 3 4 8.373 4 15c0 2.115.554 4.183 1.606 6.003L4 28l7.158-1.578A12.952 12.952 0 0 0 16.003 28C22.633 28 28 22.627 28 16S22.633 3 16.003 3zm0 22.6c-1.86 0-3.687-.5-5.28-1.448l-.379-.225-4.247.936.91-4.144-.247-.396A9.554 9.554 0 0 1 5.4 15c0-5.298 4.305-9.6 9.603-9.6 5.299 0 9.6 4.302 9.6 9.6s-4.302 9.6-9.6 9.6zm5.52-7.18c-.302-.151-1.789-.883-2.066-.985-.277-.1-.479-.151-.681.151s-.78.985-.956 1.187c-.176.202-.353.227-.655.076-.302-.151-1.276-.47-2.43-1.5-.898-.802-1.504-1.793-1.681-2.095-.176-.302-.019-.466.133-.617.137-.136.302-.353.453-.53.151-.176.201-.302.302-.504.1-.202.05-.378-.025-.529-.076-.151-.681-1.641-.933-2.247-.246-.59-.495-.51-.681-.52l-.58-.011a1.11 1.11 0 0 0-.806.378c-.277.302-1.057 1.034-1.057 2.522s1.082 2.926 1.233 3.128c.151.202 2.13 3.252 5.165 4.561.722.312 1.286.498 1.725.638.724.23 1.383.198 1.904.12.581-.087 1.789-.731 2.041-1.437.252-.706.252-1.311.176-1.437-.075-.126-.277-.202-.58-.353z"/>
+    </svg>
+    <span class="lp-whatsapp-tooltip">דברו איתנו בוואטסאפ</span>
+</a>
 
 <script>
 (function(){
